@@ -7,8 +7,6 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:sans-serif;background:radial-gradient(circle at top,#1b2735,#090a0f);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;overflow-x:hidden}
-.flake{position:fixed;top:-10px;color:#fff;pointer-events:none;z-index:1;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(105vh)}}
 .box{position:relative;z-index:10;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:28px 20px;max-width:440px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.5)}
 .step{display:none}.step.active{display:block}
 h1,h2{color:#ffd700;margin-bottom:14px}
@@ -46,17 +44,17 @@ textarea{height:80px;text-align:left;resize:none;font-family:inherit}
     <h1>🎄 Merry Christmas 🎄</h1>
     <p>Có một món quà bí mật dành riêng cho bạn mùa Giáng sinh này...</p>
     <input type="text" id="nameIn" placeholder="Nhập tên bạn vào đây..." maxlength="25">
-    <button class="btn" id="b1">Tiếp theo ✨</button>
+    <button class="btn" onclick="step1()">Tiếp theo ✨</button>
   </div>
   <div class="step" id="s2">
     <h2 id="title2">Bạn chọn món quà nào?</h2>
     <p>Chỉ được chọn <strong>1 món quà</strong> duy nhất thôi nhé!</p>
     <div class="gifts">
-      <div class="gift" id="g0"><span>🎁</span>Quà 1</div>
-      <div class="gift" id="g1"><span>🧸</span>Quà 2</div>
-      <div class="gift" id="g2"><span>🎄</span>Quà 3</div>
+      <div class="gift" id="g0" onclick="pick(0)"><span>🎁</span>Quà 1</div>
+      <div class="gift" id="g1" onclick="pick(1)"><span>🧸</span>Quà 2</div>
+      <div class="gift" id="g2" onclick="pick(2)"><span>🎄</span>Quà 3</div>
     </div>
-    <button class="btn" id="b2" style="display:none">Mở thiệp ngay 💌</button>
+    <button class="btn" id="b2" style="display:none" onclick="step2()">Mở thiệp ngay 💌</button>
   </div>
   <div class="step" id="s3">
     <h2>Quà dành cho <span id="cName">bạn</span></h2>
@@ -65,7 +63,7 @@ textarea{height:80px;text-align:left;resize:none;font-family:inherit}
       <div class="hug">🐟🤗🐱</div>
       <p id="wText"></p>
     </div>
-    <button class="btn" id="b3">Tiếp theo: Treo lời chúc lên cây 🎄</button>
+    <button class="btn" onclick="step3()">Tiếp theo: Treo lời chúc lên cây 🎄</button>
   </div>
   <div class="step" id="s4">
     <h2>Cây Thông Kỷ Niệm 🎄</h2>
@@ -76,7 +74,7 @@ textarea{height:80px;text-align:left;resize:none;font-family:inherit}
     </div>
     <div id="wBox">
       <textarea id="wishIn" placeholder="Viết lời chúc gửi Hà Chi tại đây..." maxlength="250"></textarea>
-      <button class="btn" id="bSend">Treo lên cây thông ✨</button>
+      <button class="btn" id="bSend" onclick="sendWish()">Treo lên cây thông ✨</button>
     </div>
     <p id="okMsg" style="display:none;color:#4ade80;font-weight:700">🎉 Đã treo lên cây! Hãy bấm vào các quả châu để xem nhé.</p>
   </div>
@@ -85,86 +83,95 @@ textarea{height:80px;text-align:left;resize:none;font-family:inherit}
   <div class="m-box">
     <h3 id="mFrom"></h3>
     <p id="mBody"></p>
-    <button class="btn" id="bClose">Đóng</button>
+    <button class="btn" onclick="document.getElementById('modal').className='modal'">Đóng</button>
   </div>
 </div>
 <script>
-var p1 = "monquagiangsinhcuahachi-default-rtdb";
-var p2 = "firebaseio";
-var p3 = "com";
-var DB = "https://" + p1 + "." + p2 + "." + p3 + "/wishes.json";
+var DB = "https://monquagiangsinhcuahachi-default-rtdb" + "about:sanitized";
 var uName = "", picked = null;
 var wishes = [
   "Giáng sinh an lành nhé {n}! Mong mọi điều dịu dàng nhất sẽ luôn ôm lấy cậu như chú cá nhỏ này ôm bạn mèo vậy!",
   "Chúc {n} mùa Giáng sinh ngập tràn tiếng cười! Ngoài trời có lạnh thì mong tim cậu luôn ấm áp nha!",
   "Merry Christmas {n}! Cảm ơn cậu vì luôn tuyệt vời. Chúc cậu năm mới thật nhiều sức khỏe và hạnh phúc!"
 ];
-for(var i=0;i<25;i++){
-  var f=document.createElement('div');f.className='flake';f.innerText='❄';
-  f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*10+10)+'px';
-  f.style.animationDuration=(Math.random()*5+5)+'s';document.body.appendChild(f);
+function step1(){
+  var v = document.getElementById('nameIn').value.trim();
+  if(!v){ alert("Nhập tên bạn trước nhé! 🐱"); return; }
+  uName = v;
+  document.getElementById('title2').innerText = uName + " ơi, bạn chọn món quà nào?";
+  document.getElementById('s1').className = 'step';
+  document.getElementById('s2').className = 'step active';
 }
-function show(a,b){document.getElementById(a).className='step';document.getElementById(b).className='step active';}
-document.getElementById('b1').onclick=function(){
-  var v=document.getElementById('nameIn').value.trim();
-  if(!v){alert("Nhập tên bạn trước nhé! 🐱");return;}
-  uName=v;
-  document.getElementById('title2').innerText=uName+" ơi, bạn chọn món quà nào?";
-  show('s1','s2');
-};
-[0,1,2].forEach(function(idx){
-  document.getElementById('g'+idx).onclick=function(){
-    if(picked!==null)return; picked=idx;
-    for(var j=0;j<3;j++){
-      var el=document.getElementById('g'+j);
-      if(j===idx){el.className='gift sel';el.querySelector('span').innerText='✨';}
-      else el.className='gift lock';
-    }
-    document.getElementById('b2').style.display='inline-block';
-  };
-});
-document.getElementById('b2').onclick=function(){
-  document.getElementById('cName').innerText=uName;
-  document.getElementById('rTag').innerText="🐟 Cá là tớ • 🐱 Mèo là "+uName;
-  document.getElementById('wText').innerText=wishes[picked].replace(/{n}/g,uName);
-  show('s2','s3');
-};
-document.getElementById('b3').onclick=function(){show('s3','s4');loadTree();};
-var cols=['#e63946','#ffd166','#06d6a0','#4cc9f0','#f72585','#ff9f1c'];
-var icos=['🔔','⭐','❄️','🎀','🍬','❤️'];
-var pts=[{t:50,l:109},{t:78,l:82},{t:78,l:136},{t:110,l:109},{t:120,l:65},{t:120,l:153},{t:150,l:90},{t:150,l:128},{t:155,l:46},{t:155,l:172},{t:188,l:70},{t:188,l:109},{t:188,l:148},{t:196,l:35},{t:196,l:183}];
+function pick(idx){
+  if(picked !== null) return;
+  picked = idx;
+  for(var j=0; j<3; j++){
+    var el = document.getElementById('g'+j);
+    if(j === idx){ el.className = 'gift sel'; el.querySelector('span').innerText = '✨'; }
+    else el.className = 'gift lock';
+  }
+  document.getElementById('b2').style.display = 'inline-block';
+}
+function step2(){
+  document.getElementById('cName').innerText = uName;
+  document.getElementById('rTag').innerText = "🐟 Cá là tớ • 🐱 Mèo là " + uName;
+  document.getElementById('wText').innerText = wishes[picked].replace(/{n}/g, uName);
+  document.getElementById('s2').className = 'step';
+  document.getElementById('s3').className = 'step active';
+}
+function step3(){
+  document.getElementById('s3').className = 'step';
+  document.getElementById('s4').className = 'step active';
+  loadTree();
+}
+var cols = ['#e63946','#ffd166','#06d6a0','#4cc9f0','#f72585','#ff9f1c'];
+var icos = ['🔔','⭐','❄️','🎀','🍬','❤️'];
+var pts = [{t:50,l:109},{t:78,l:82},{t:78,l:136},{t:110,l:109},{t:120,l:65},{t:120,l:153},{t:150,l:90},{t:150,l:128},{t:155,l:46},{t:155,l:172},{t:188,l:70},{t:188,l:109},{t:188,l:148},{t:196,l:35},{t:196,l:183}];
 function draw(list){
-  var t=document.getElementById('tree');
-  t.querySelectorAll('.orb').forEach(function(e){e.remove();});
-  list.forEach(function(it,k){
-    var p=pts[k%pts.length],off=Math.floor(k/pts.length)*7;
-    var o=document.createElement('div');o.className='orb';
-    o.style.top=(p.t+off)+'px';o.style.left=(p.l+off)+'px';
-    o.style.background=cols[k%cols.length];o.innerText=icos[k%icos.length];
-    o.onclick=function(){
-      document.getElementById('mFrom').innerText="💌 Từ: "+it.name;
-      document.getElementById('mBody').innerText='"'+it.text+'"';
-      document.getElementById('modal').className='modal show';
+  var t = document.getElementById('tree');
+  t.querySelectorAll('.orb').forEach(function(e){ e.remove(); });
+  list.forEach(function(it, k){
+    var p = pts[k % pts.length], off = Math.floor(k / pts.length) * 7;
+    var o = document.createElement('div');
+    o.className = 'orb';
+    o.style.top = (p.t + off) + 'px';
+    o.style.left = (p.l + off) + 'px';
+    o.style.background = cols[k % cols.length];
+    o.innerText = icos[k % icos.length];
+    o.onclick = function(){
+      document.getElementById('mFrom').innerText = "💌 Từ: " + it.name;
+      document.getElementById('mBody').innerText = '"' + it.text + '"';
+      document.getElementById('modal').className = 'modal show';
     };
     t.appendChild(o);
   });
 }
 function loadTree(){
-  var base=[{name:"Cá (Hà Chi) 🐟",text:"Chào mừng cậu đến với cây thông Giáng sinh! Hãy treo lời chúc lên đây nhé!"}];
-  fetch(DB).then(function(r){return r.json();}).then(function(d){
-    if(d)Object.keys(d).forEach(function(k){if(d[k]&&d[k].name)base.push(d[k]);});
+  var base = [{name:"Cá (Hà Chi) 🐟", text:"Chào mừng cậu đến với cây thông Giáng sinh! Hãy treo lời chúc lên đây nhé!"}];
+  fetch(DB).then(function(r){ return r.json(); }).then(function(d){
+    if(d) Object.keys(d).forEach(function(k){ if(d[k] && d[k].name) base.push(d[k]); });
     draw(base);
-  }).catch(function(){draw(base);});
+  }).catch(function(){ draw(base); });
 }
-document.getElementById('bSend').onclick=function(){
-  var txt=document.getElementById('wishIn').value.trim(),btn=document.getElementById('bSend');
-  if(!txt){alert("Viết lời chúc trước đã nhé! ✨");return;}
-  btn.disabled=true;btn.innerText="Đang treo...";
-  fetch(DB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:uName+" 🐱",text:txt})})
-  .then(function(r){if(!r.ok)throw 1;loadTree();document.getElementById('wBox').style.display='none';document.getElementById('okMsg').style.display='block';})
-  .catch(function(){alert("Chưa gửi được! Hãy bật '.read': true và '.write': true trong tab Rules trên Firebase nhé.");btn.disabled=false;btn.innerText="Treo lên cây thông ✨";});
-};
-document.getElementById('bClose').onclick=function(){document.getElementById('modal').className='modal';};
+function sendWish(){
+  var txt = document.getElementById('wishIn').value.trim();
+  var btn = document.getElementById('bSend');
+  if(!txt){ alert("Viết lời chúc trước đã nhé! ✨"); return; }
+  btn.disabled = true; btn.innerText = "Đang treo...";
+  fetch(DB, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({name: uName + " 🐱", text: txt})
+  }).then(function(r){
+    if(!r.ok) throw 1;
+    loadTree();
+    document.getElementById('wBox').style.display = 'none';
+    document.getElementById('okMsg').style.display = 'block';
+  }).catch(function(){
+    alert("Chưa gửi được! Hãy bật '.read': true và '.write': true trong tab Rules trên Firebase nhé.");
+    btn.disabled = false; btn.innerText = "Treo lên cây thông ✨";
+  });
+}
 </script>
 </body>
 </html>
