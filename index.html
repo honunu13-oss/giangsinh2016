@@ -3,147 +3,297 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giáng Sinh An Lành 🎄</title>
+    <title>Món Quà Giáng Sinh Đặc Biệt 🎁</title>
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+        body {
             height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1e2d3d 0%, #090d16 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden;
-            color: #fff;
-        }
-
-        /* Hiệu ứng tuyết rơi */
-        .snowflake {
-            position: fixed;
-            top: -10px;
-            color: #fff;
-            user-select: none;
-            z-index: 1;
-            animation: fall linear infinite;
-        }
-        @keyframes fall {
-            to { transform: translateY(105vh); }
-        }
-
-        /* Thẻ thiệp */
-        .card-container {
-            perspective: 1000px;
-            z-index: 2;
-        }
-        .card {
-            width: 320px;
-            height: 440px;
             position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Hiệu ứng mưa quà và tuyết rơi từ trên cao */
+        .falling-item {
+            position: fixed;
+            top: -50px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fallDown linear forwards;
+        }
+        @keyframes fallDown {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Hộp quà đặc biệt ở giữa */
+        #special-gift-box {
+            z-index: 10;
+            text-align: center;
             cursor: pointer;
+            transition: transform 0.3s ease;
         }
-        .card.open {
-            transform: rotateY(180deg);
+        #special-gift-box:hover {
+            transform: scale(1.08);
         }
-        .card-face {
-            position: absolute;
+        .big-gift {
+            font-size: 110px;
+            display: inline-block;
+            filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8));
+            animation: bounceShake 1.8s infinite;
+        }
+        @keyframes bounceShake {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-12px) rotate(-6deg); }
+            50% { transform: translateY(0) rotate(6deg); }
+            75% { transform: translateY(-6px) rotate(-3deg); }
+        }
+        .gift-hint {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffd700;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 10px 22px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Hiệu ứng hạt nổ tung */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 15;
+            font-size: 24px;
+            animation: explode 1s ease-out forwards;
+        }
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* Khu vực 3 tấm thiệp */
+        #cards-stage {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
             width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            max-width: 900px;
+            padding: 20px;
+            animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.2); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .stage-title {
+            font-size: 22px;
+            color: #ffd700;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .cards-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .mystery-card {
+            width: 210px;
+            height: 290px;
+            background: linear-gradient(135deg, #b31217, #e52d27);
+            border: 3px solid #ffd700;
+            border-radius: 18px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 25px;
-            box-sizing: border-box;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            padding: 15px;
             text-align: center;
         }
-
-        /* Mặt trước thiệp */
-        .card-front {
-            background: linear-gradient(135deg, #c31432, #240b36);
-            border: 2px solid #ffd700;
+        .mystery-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 18px 35px rgba(255, 215, 0, 0.4);
         }
-        .card-front h1 {
-            font-size: 28px;
+        .mystery-card .card-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+        .mystery-card h3 {
             color: #ffd700;
-            margin: 15px 0 5px;
+            font-size: 20px;
+            margin-bottom: 6px;
         }
-        .icon { font-size: 70px; }
-        .hint {
-            margin-top: 20px;
+        .mystery-card p {
             font-size: 13px;
-            opacity: 0.8;
-            background: rgba(255,255,255,0.15);
-            padding: 6px 14px;
-            border-radius: 20px;
+            opacity: 0.9;
         }
 
-        /* Mặt trong thiệp */
-        .card-back {
-            background: #fffaf0;
+        /* Màn hình hiển thị nội dung thiệp đã chọn */
+        #opened-card-modal {
+            display: none;
+            z-index: 20;
+            background: #fffdf7;
             color: #2c3e50;
-            transform: rotateY(180deg);
-            border: 4px solid #c31432;
+            width: 90%;
+            max-width: 420px;
+            border-radius: 22px;
+            padding: 32px 26px;
+            border: 5px solid #c0392b;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            text-align: center;
+            position: relative;
+            animation: cardReveal 0.5s ease-out;
         }
-        .card-back h2 {
-            color: #c31432;
-            margin-top: 0;
+        @keyframes cardReveal {
+            from { transform: scale(0.7) rotateY(90deg); opacity: 0; }
+            to { transform: scale(1) rotateY(0deg); opacity: 1; }
         }
-        .card-back p {
-            line-height: 1.6;
+        .opened-header {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        #opened-title {
+            color: #c0392b;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        #opened-message {
+            font-size: 16px;
+            line-height: 1.65;
+            color: #34495e;
+            margin-bottom: 24px;
+        }
+        .signature {
             font-size: 15px;
-        }
-        .sender {
-            margin-top: 20px;
             font-weight: bold;
             color: #165b33;
-            align-self: flex-end;
+            text-align: right;
+            border-top: 1px dashed #ccc;
+            padding-top: 12px;
+        }
+        .btn-back {
+            margin-top: 20px;
+            background: #c0392b;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-back:hover {
+            background: #96281b;
+        }
+
+        @media (max-width: 680px) {
+            .mystery-card {
+                width: 155px;
+                height: 220px;
+            }
+            .mystery-card .card-icon { font-size: 40px; }
+            .mystery-card h3 { font-size: 16px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="card-container" onclick="this.querySelector('.card').classList.toggle('open')">
-        <div class="card">
-            <!-- Mặt ngoài -->
-            <div class="card-face card-front">
-                <div class="icon">🎄</div>
-                <h1>Merry Christmas!</h1>
-                <p>Gửi tặng riêng cho bạn</p>
-                <div class="hint">✨ Chạm để mở thiệp ✨</div>
-            </div>
+    <!-- Giai đoạn 1: Hộp quà đặc biệt -->
+    <div id="special-gift-box" onclick="explodeGift()">
+        <div class="big-gift">🎁</div>
+        <div class="gift-hint">✨ Chạm để mở hộp quà bí mật ✨</div>
+    </div>
 
-            <!-- Mặt trong -->
-            <div class="card-face card-back">
-                <h2>Giáng Sinh An Lành! 🎅</h2>
-                <p>
-                    Chúc bạn một mùa Giáng sinh thật ấm áp, tràn ngập tiếng cười và niềm vui bên những người thân yêu. 
-                    Mong mọi điều tốt đẹp và may mắn nhất sẽ đến với bạn trong năm mới sắp tới!
-                </p>
-                <div class="sender">— Từ: Người gửi bí mật ❄️</div>
+    <!-- Giai đoạn 2: 3 tấm thiệp bung ra -->
+    <div id="cards-stage">
+        <div class="stage-title">🎉 Hộp quà đã mở! Hãy chọn 1 trong 3 tấm thiệp dưới đây 🎉</div>
+        <div class="cards-row">
+            <div class="mystery-card" onclick="openCard(0)">
+                <div class="card-icon">🎄</div>
+                <h3>Tấm Thiệp Số 1</h3>
+                <p>Bấm để mở lời chúc</p>
+            </div>
+            <div class="mystery-card" onclick="openCard(1)">
+                <div class="card-icon">⛄</div>
+                <h3>Tấm Thiệp Số 2</h3>
+                <p>Bấm để mở lời chúc</p>
+            </div>
+            <div class="mystery-card" onclick="openCard(2)">
+                <div class="card-icon">🦌</div>
+                <h3>Tấm Thiệp Số 3</h3>
+                <p>Bấm để mở lời chúc</p>
             </div>
         </div>
     </div>
 
+    <!-- Giai đoạn 3: Nội dung tấm thiệp được chọn -->
+    <div id="opened-card-modal">
+        <div class="opened-header" id="opened-icon">🎅</div>
+        <h2 id="opened-title">Giáng Sinh An Lành!</h2>
+        <p id="opened-message"></p>
+        <div class="signature">— Từ: Người mà bạn quý, Hà Chi 🎄✨</div>
+        <button class="btn-back" onclick="backToCards()">🔄 Chọn xem thiệp khác</button>
+    </div>
+
     <script>
-        // Tạo hiệu ứng tuyết rơi
-        function createSnow() {
-            const snow = document.createElement('div');
-            snow.classList.add('snowflake');
-            snow.innerHTML = '❄';
-            snow.style.left = Math.random() * 100 + 'vw';
-            snow.style.fontSize = (Math.random() * 12 + 10) + 'px';
-            snow.style.animationDuration = (Math.random() * 3 + 3) + 's';
-            snow.style.opacity = Math.random();
-            document.body.appendChild(snow);
-            setTimeout(() => snow.remove(), 6000);
+        // 1. Tạo hiệu ứng hàng ngàn món quà & bông tuyết rơi liên tục
+        const fallingIcons = ['🎁', '🎀', '❄️', '🎄', '🔔', '⭐', '🍬', '🧦'];
+        
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            item.innerText = fallingIcons[Math.floor(Math.random() * fallingIcons.length)];
+            
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            item.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            const duration = Math.random() * 3 + 2.5;
+            item.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), duration * 1000);
         }
-        setInterval(createSnow, 150);
-    </script>
-</body>
-</html>
+
+        // Tạo mưa quà dày đặc từ trên cao xuống
+        setInterval(createFallingItem, 60);
+
+        // 2. Hiệu ứng hộp quà phát nổ bung ra 3 tấm thiệp
+        function explodeGift() {
+            const giftBox = document.getElementById('special-gift-box');
+            const rect = giftBox.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // Tạo hiệu ứng hạt pháo hoa/quà văng ra
+            const burstIcons = ['✨', '🎉', '🎁', '❄️', '⭐', '💖', '🎄'];
+            for (let i = 0; i < 45; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.innerText = burstIcons[Math.floor(Math.random() * burstIcons.length)];
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
