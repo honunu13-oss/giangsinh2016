@@ -99,47 +99,115 @@ input,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid #ffd7
 <button class="btn" style="margin-top:10px;padding:7px 20px;font-size:14px" onclick="document.getElementById('pop').classList.add('hidden')">Đóng</button>
 </div>
 </div>
-
 <script>
-const DB="https://jsonblob.com";
+const DB="https://npoint.io";
 let name="",snow=0;
 const icos=['🔴','🟡','🔵','🔔','🎀','🧸','❄️','🍪','🧦','🌟'];
 const pts=[[140,85],[110,120],[170,120],[95,160],[140,155],[185,160],[75,205],[120,200],[160,200],[205,205],[60,245],[105,245],[145,245],[185,245],[220,245]];
+
 function fx(){
-document.getElementById('bgm').play().catch(()=>{});
-document.getElementById('mBtn').classList.remove('hidden');
-if(!snow){snow=1;setInterval(()=>{let s=document.createElement('div');s.className='snow';s.innerText='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(Math.random()*14+10)+'px';let d=Math.random()*3+2;s.style.animationDuration=d+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),d*1000);},40);}
+  document.getElementById('bgm').play().catch(()=>{});
+  document.getElementById('mBtn').classList.remove('hidden');
+  if(!snow){
+    snow=1;
+    setInterval(()=>{
+      let s=document.createElement('div');
+      s.className='snow';s.innerText='❄';
+      s.style.left=Math.random()*100+'vw';
+      s.style.fontSize=(Math.random()*14+10)+'px';
+      let d=Math.random()*3+2;
+      s.style.animationDuration=d+'s';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),d*1000);
+    },40);
+  }
 }
+
 function toS2(){
-name=document.getElementById('uName').value.trim();
-if(!name)return alert("Nhập tên của bạn trước nhé!");
-document.getElementById('s1').classList.add('hidden');
-let g=localStorage.getItem('xg_'+name.toLowerCase());
-if(g)showS3(g);else{document.getElementById('askT').innerText=name+" ơi, bạn muốn quà gì?";document.getElementById('s2').classList.remove('hidden');}
+  name=document.getElementById('uName').value.trim();
+  if(!name)return alert("Nhập tên của bạn trước nhé!");
+  document.getElementById('s1').classList.add('hidden');
+  let g=localStorage.getItem('xg_'+name.toLowerCase());
+  if(g)showS3(g);
+  else{
+    document.getElementById('askT').innerText=name+" ơi, bạn muốn quà gì?";
+    document.getElementById('s2').classList.remove('hidden');
+  }
 }
-function pick(g){localStorage.setItem('xg_'+name.toLowerCase(),g);document.getElementById('s2').classList.add('hidden');showS3(g);}
+
+function pick(g){
+  localStorage.setItem('xg_'+name.toLowerCase(),g);
+  document.getElementById('s2').classList.add('hidden');
+  showS3(g);
+}
+
 function showS3(g){
-document.getElementById('catT').textContent="Mèo ("+name+")";
-document.getElementById('gRes').innerText="🎁 Quà bạn chọn: "+g;
-document.getElementById('hiT').innerText="Gửi Mèo "+name+" dễ thương,";
-document.getElementById('s3').classList.remove('hidden');fx();
+  document.getElementById('catT').textContent="Mèo ("+name+")";
+  document.getElementById('gRes').innerText="🎁 Quà bạn chọn: "+g;
+  document.getElementById('hiT').innerText="Gửi Mèo "+name+" dễ thương,";
+  document.getElementById('s3').classList.remove('hidden');
+  fx();
 }
-function togM(){let a=document.getElementById('bgm'),b=document.getElementById('mBtn');if(a.paused){a.play();b.innerText="🔊 Nhạc: Bật";}else{a.pause();b.innerText="🔇 Nhạc: Tắt";}}
+
+function togM(){
+  let a=document.getElementById('bgm'),b=document.getElementById('mBtn');
+  if(a.paused){a.play();b.innerText="🔊 Nhạc: Bật";}
+  else{a.pause();b.innerText="🔇 Nhạc: Tắt";}
+}
+
 function toS4(){
-if(!name)name=prompt("Nhập tên của bạn để ký tên nhé:")||"Người bạn bí ẩn";
-['s1','s3','s5'].forEach(i=>document.getElementById(i).classList.add('hidden'));
-document.getElementById('s4').classList.remove('hidden');fx();
+  if(!name)name=prompt("Nhập tên của bạn để ký tên nhé:")||"Người bạn bí ẩn";
+  ['s1','s3','s5'].forEach(i=>document.getElementById(i).classList.add('hidden'));
+  document.getElementById('s4').classList.remove('hidden');
+  fx();
 }
-function viewTree(){['s1','s3','s4'].forEach(i=>document.getElementById(i).classList.add('hidden'));document.getElementById('s5').classList.remove('hidden');fx();loadTree();}
+
+function viewTree(){
+  ['s1','s3','s4'].forEach(i=>document.getElementById(i).classList.add('hidden'));
+  document.getElementById('s5').classList.remove('hidden');
+  fx();loadTree();
+}
+
 async function getDB(){
-try{let r=await fetch(DB);if(r.ok){let d=await r.json();if(Array.isArray(d))return d;}}catch(e){}
-return JSON.parse(localStorage.getItem('xnotes')||'[{"n":"Hà Chi (Cá)","t":"Chúc mọi người Giáng sinh an lành và thật nhiều niềm vui!","i":"🌟"}]');
+  try{
+    let r=await fetch(DB);
+    if(r.ok){let d=await r.json();if(d&&Array.isArray(d.notes))return d.notes;}
+  }catch(e){}
+  return JSON.parse(localStorage.getItem('xnotes')||'[{"n":"Hà Chi (Cá)","t":"Chúc mọi người Giáng sinh an lành và thật nhiều niềm vui!","i":"🌟"}]');
 }
+
 async function hang(){
-let t=document.getElementById('wIn').value.trim();
-if(!t)return alert("Hãy viết lời chúc trước nhé!");
-let b=document.getElementById('hBtn');b.disabled=true;b.innerText="Đang treo...";
-let ns=await getDB();
-ns.push({n:name,t:t,i:icos[ns.length%icos.length]});
-localStorage.setItem('xnotes',JSON.stringify(ns));
-try{await fetch(DB,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(ns)});}catch(e){}
+  let t=document.getElementById('wIn').value.trim();
+  if(!t)return alert("Hãy viết lời chúc trước nhé!");
+  let b=document.getElementById('hBtn');b.disabled=true;b.innerText="Đang treo...";
+  let ns=await getDB();
+  ns.push({n:name,t:t,i:icos[ns.length%icos.length]});
+  localStorage.setItem('xnotes',JSON.stringify(ns));
+  try{await fetch(DB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({notes:ns})});}catch(e){}
+  b.disabled=false;b.innerText="Treo lên cây thông ✨";
+  document.getElementById('wIn').value="";
+  viewTree();
+}
+
+async function loadTree(){
+  document.getElementById('tStat').innerText="Đang tải lời chúc...";
+  let ns=await getDB();
+  document.getElementById('tStat').innerText="Bấm vào icon ("+ns.length+" lời chúc) để đọc nhé!";
+  let ta=document.getElementById('tArea');
+  ta.querySelectorAll('.orn').forEach(e=>e.remove());
+  ns.forEach((x,i)=>{
+    let p=pts[i%pts.length],el=document.createElement('div');
+    el.className='orn';el.innerText=x.i;
+    el.style.left=p[0]+'px';el.style.top=p[1]+'px';
+    el.onclick=()=>{
+      document.getElementById('pIco').innerText=x.i;
+      document.getElementById('pWho').innerText="Lời nhắn từ: "+x.n;
+      document.getElementById('pMsg').innerText=x.t;
+      document.getElementById('pop').classList.remove('hidden');
+    };
+    ta.appendChild(el);
+  });
+}
+</script>
+</body>
+</html>
