@@ -9,157 +9,146 @@
 body{min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at top,#1b2c40 0%,#080c14 100%);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;display:flex;justify-content:center;align-items:center;position:relative;padding:15px}
 .snow{position:fixed;top:-20px;color:#fff;user-select:none;pointer-events:none;z-index:1;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
-.box{z-index:10;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);border:2px solid rgba(255,215,0,0.45);border-radius:24px;padding:28px 24px;width:100%;max-width:460px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,0.6);animation:fadeIn .5s ease}
+.box{z-index:10;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:2px solid rgba(255,215,0,.45);border-radius:24px;padding:28px 24px;width:100%;max-width:460px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.6);animation:fadeIn .5s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 .hidden{display:none!important}
-h1,h2{color:#ffd700;margin-bottom:14px;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+h1,h2{color:#ffd700;margin-bottom:14px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 p{line-height:1.6;font-size:15px;margin-bottom:16px}
-input,textarea{width:100%;padding:13px 16px;border-radius:14px;border:2px solid #ffd700;background:rgba(0,0,0,0.4);color:#fff;font-size:15px;outline:none;margin-bottom:16px;font-family:inherit}
+input,textarea{width:100%;padding:13px 16px;border-radius:14px;border:2px solid #ffd700;background:rgba(0,0,0,.4);color:#fff;font-size:15px;outline:none;margin-bottom:16px;font-family:inherit}
 input::placeholder,textarea::placeholder{color:#bbb}
-.btn{background:linear-gradient(135deg,#d32f2f,#b71c1c);color:#fff;border:2px solid #ffd700;padding:12px 28px;border-radius:25px;font-size:16px;font-weight:bold;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 15px rgba(211,47,47,0.5)}
-.btn:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(255,215,0,0.5)}
+.btn{background:linear-gradient(135deg,#d32f2f,#b71c1c);color:#fff;border:2px solid #ffd700;padding:12px 28px;border-radius:25px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s;box-shadow:0 4px 15px rgba(211,47,47,.5)}
+.btn:hover{transform:scale(1.05)}
 .gifts-grid{display:flex;gap:12px;justify-content:center;margin:20px 0}
 .gift-item{flex:1;background:linear-gradient(145deg,#b31217,#e52d27);border:2px solid #ffd700;border-radius:16px;padding:18px 8px;cursor:pointer;transition:transform .25s}
 .gift-item:hover{transform:translateY(-8px) scale(1.05)}
 .gift-item span{font-size:44px;display:block;margin-bottom:8px}
-.gift-item small{font-size:12px;color:#ffd700;font-weight:bold}
+.gift-item small{font-size:12px;color:#ffd700;font-weight:700}
 .hug-scene{background:linear-gradient(180deg,#23395d 0%,#152238 100%);border:2px solid #ffd700;border-radius:20px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden}
 .hug-svg{width:230px;height:150px;margin:0 auto;display:block;animation:hugPulse 2s infinite ease-in-out}
 @keyframes hugPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .wish-card{background:#fffdf7;color:#2c3e50;border-radius:16px;padding:16px;border:3px solid #c0392b;text-align:left;margin-bottom:16px}
-.wish-card .sign{text-align:right;font-weight:bold;color:#165b33;margin-top:8px;font-size:14px}
+.wish-card .sign{text-align:right;font-weight:700;color:#165b33;margin-top:8px;font-size:14px}
 .tree-wrapper{position:relative;width:300px;height:350px;margin:10px auto 15px}
-.ornament{position:absolute;font-size:28px;cursor:pointer;transform:translate(-50%,-50%);transition:transform .2s;filter:drop-shadow(0 0 6px rgba(255,255,255,0.8));animation:swing 2.5s infinite ease-in-out}
+.ornament{position:absolute;font-size:28px;cursor:pointer;transform:translate(-50%,-50%);transition:transform .2s;filter:drop-shadow(0 0 6px rgba(255,255,255,.8));animation:swing 2.5s infinite ease-in-out}
 .ornament:hover{transform:translate(-50%,-50%) scale(1.35);z-index:20}
 @keyframes swing{0%,100%{rotate:-6deg}50%{rotate:6deg}}
-.note-popup{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:100;display:flex;justify-content:center;align-items:center;padding:20px}
-.note-content{background:#fffdf7;color:#2c3e50;border:4px solid #ffd700;border-radius:20px;padding:24px;max-width:360px;width:100%;text-align:center;animation:fadeIn .3s ease}
-.music-btn{position:fixed;top:15px;right:15px;z-index:50;background:rgba(0,0,0,0.5);border:1px solid #ffd700;color:#ffd700;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:13px}
+.note-popup{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:flex;justify-content:center;align-items:center;padding:20px}
+.note-content{background:#fffdf7;color:#2c3e50;border:4px solid #ffd700;border-radius:20px;padding:24px;max-width:360px;width:100%;text-align:center}
+.music-btn{position:fixed;top:15px;right:15px;z-index:50;background:rgba(0,0,0,.5);border:1px solid #ffd700;color:#ffd700;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:13px}
 </style>
 </head>
 <body>
-
 <button class="music-btn hidden" id="musicToggle" onclick="toggleMusic()">🔊 Nhạc: Bật</button>
-<audio id="bgMusic" loop>
-  <source src="https://pixabay.com" type="audio/mpeg">
-</audio>
+<audio id="bgMusic" loop><source src="https://pixabay.com" type="audio/mpeg"></audio>
 
-<!-- BƯỚC 1: NHẬP TÊN -->
 <div class="box" id="step1">
-  <div style="font-size:50px;margin-bottom:10px">🎄✨</div>
-  <h1>Chào Mừng Giáng Sinh!</h1>
-  <p>Nhập tên của bạn vào đây để mở món quà đặc biệt từ Hà Chi nhé:</p>
-  <input type="text" id="userNameInput" placeholder="Nhập tên của bạn..." maxlength="25">
-  <button class="btn" onclick="goStep2()">Next ➔</button>
+<div style="font-size:50px;margin-bottom:10px">🎄✨</div>
+<h1>Chào Mừng Giáng Sinh!</h1>
+<p>Nhập tên của bạn vào đây để mở món quà đặc biệt từ Hà Chi nhé:</p>
+<input type="text" id="userNameInput" placeholder="Nhập tên của bạn..." maxlength="25">
+<button class="btn" onclick="goStep2()">Next ➔</button>
 </div>
 
-<!-- BƯỚC 2: CHỌN 1 TRONG 3 MÓN QUÀ -->
 <div class="box hidden" id="step2">
-  <h2 id="askGiftTitle">Bạn ơi, bạn muốn quà gì?</h2>
-  <p style="font-size:13px;color:#ffd700">⚠️ Lưu ý: Bạn chỉ được chọn duy nhất 1 hộp quà thôi nhé!</p>
-  <div class="gifts-grid">
-    <div class="gift-item" onclick="pickGift('Một túi may mắn & niềm vui bất tận 🍀')">
-      <span>🎁</span><small>Hộp Quà 1</small>
-    </div>
-    <div class="gift-item" onclick="pickGift('Một cái ôm thật ấm áp xua tan giá lạnh 🤗')">
-      <span>🎀</span><small>Hộp Quà 2</small>
-    </div>
-    <div class="gift-item" onclick="pickGift('Một mùa Giáng sinh bình an & hạnh phúc ✨')">
-      <span>🧸</span><small>Hộp Quà 3</small>
-    </div>
-  </div>
+<h2 id="askGiftTitle">Bạn ơi, bạn muốn quà gì?</h2>
+<p style="font-size:13px;color:#ffd700">⚠️ Lưu ý: Bạn chỉ được chọn duy nhất 1 hộp quà thôi nhé!</p>
+<div class="gifts-grid">
+<div class="gift-item" onclick="pickGift('Một túi may mắn & niềm vui bất tận 🍀')"><span>🎁</span><small>Hộp Quà 1</small></div>
+<div class="gift-item" onclick="pickGift('Một cái ôm thật ấm áp xua tan giá lạnh 🤗')"><span>🎀</span><small>Hộp Quà 2</small></div>
+<div class="gift-item" onclick="pickGift('Một mùa Giáng sinh bình an & hạnh phúc ✨')"><span>🧸</span><small>Hộp Quà 3</small></div>
+</div>
 </div>
 
-<!-- BƯỚC 3: CÁ ÔM MÈO + LỜI CHÚC + NHẠC & TUYẾT -->
 <div class="box hidden" id="step3">
-  <div class="hug-scene">
-    <svg class="hug-svg" viewBox="0 0 260 160">
-      <!-- Hào quang ấm áp -->
-      <circle cx="130" cy="85" r="65" fill="rgba(255,215,0,0.15)"/>
-      <!-- Nhân vật Cá (Hà Chi) bên trái -->
-      <g transform="translate(45,35)">
-        <polygon points="0,45 -22,25 -22,65" fill="#ff7043"/>
-        <ellipse cx="42" cy="45" rx="45" ry="30" fill="#ff8a65" stroke="#fff" stroke-width="2"/>
-        <circle cx="65" cy="38" r="4" fill="#222"/>
-        <path d="M 60 52 Q 68 58 75 50" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <text x="38" y="10" fill="#ffd700" font-size="12" font-weight="bold" text-anchor="middle">Cá (Hà Chi)</text>
-      </g>
-      <!-- Nhân vật Mèo (Người nhận) bên phải -->
-      <g transform="translate(125,32)">
-        <polygon points="18,22 25,2 38,20" fill="#fff"/>
-        <polygon points="55,20 68,2 75,22" fill="#fff"/>
-        <circle cx="46" cy="48" r="32" fill="#fff" stroke="#ffd700" stroke-width="2"/>
-        <circle cx="36" cy="43" r="3.5" fill="#222"/>
-        <circle cx="56" cy="43" r="3.5" fill="#222"/>
-        <polygon points="44,49 48,49 46,52" fill="#ff80ab"/>
-        <path d="M 38 55 Q 46 62 54 55" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <text id="catNameSvg" x="46" y="-4" fill="#80deea" font-size="12" font-weight="bold" text-anchor="middle">Mèo</text>
-      </g>
-      <!-- Vây cá ôm lấy mèo -->
-      <path d="M 105 82 Q 145 95 162 78" stroke="#ff5722" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <text x="130" y="25" font-size="20" text-anchor="middle">💖</text>
-    </svg>
-    <div id="chosenGiftText" style="font-size:13px;color:#ffd700;font-weight:bold"></div>
-  </div>
-
-  <div class="wish-card">
-    <p id="personalGreeting" style="margin-bottom:8px;font-weight:bold;color:#c0392b"></p>
-    <p style="margin-bottom:6px;font-size:14px">
-      Chúc bạn một mùa Giáng sinh thật ấm áp, bình yên và luôn rạng rỡ nụ cười trên môi. Dù ngoài trời có lạnh thì vẫn luôn có một chú Cá ở đây gửi đến bạn thật nhiều niềm vui và sự yêu thương!
-    </p>
-    <div class="sign">— Từ: Người mà bạn quý, Hà Chi 🐟🎄</div>
-  </div>
-
-  <button class="btn" onclick="goStep4()">Next ➔</button>
+<div class="hug-scene">
+<svg class="hug-svg" viewBox="0 0 260 160">
+<circle cx="130" cy="85" r="65" fill="rgba(255,215,0,0.15)"/>
+<g transform="translate(45,35)">
+<polygon points="0,45 -22,25 -22,65" fill="#ff7043"/>
+<ellipse cx="42" cy="45" rx="45" ry="30" fill="#ff8a65" stroke="#fff" stroke-width="2"/>
+<circle cx="65" cy="38" r="4" fill="#222"/>
+<path d="M 60 52 Q 68 58 75 50" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="38" y="10" fill="#ffd700" font-size="12" font-weight="bold" text-anchor="middle">Cá (Hà Chi)</text>
+</g>
+<g transform="translate(125,32)">
+<polygon points="18,22 25,2 38,20" fill="#fff"/>
+<polygon points="55,20 68,2 75,22" fill="#fff"/>
+<circle cx="46" cy="48" r="32" fill="#fff" stroke="#ffd700" stroke-width="2"/>
+<circle cx="36" cy="43" r="3.5" fill="#222"/>
+<circle cx="56" cy="43" r="3.5" fill="#222"/>
+<polygon points="44,49 48,49 46,52" fill="#ff80ab"/>
+<path d="M 38 55 Q 46 62 54 55" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text id="catNameSvg" x="46" y="-4" fill="#80deea" font-size="12" font-weight="bold" text-anchor="middle">Mèo</text>
+</g>
+<path d="M 105 82 Q 145 95 162 78" stroke="#ff5722" stroke-width="9" fill="none" stroke-linecap="round"/>
+<text x="130" y="25" font-size="20" text-anchor="middle">💖</text>
+</svg>
+<div id="chosenGiftText" style="font-size:13px;color:#ffd700;font-weight:bold"></div>
+</div>
+<div class="wish-card">
+<p id="personalGreeting" style="margin-bottom:8px;font-weight:bold;color:#c0392b"></p>
+<p style="margin-bottom:6px;font-size:14px">Chúc bạn một mùa Giáng sinh thật ấm áp, bình yên và luôn rạng rỡ nụ cười trên môi. Dù ngoài trời có lạnh thì vẫn luôn có một chú Cá ở đây gửi đến bạn thật nhiều niềm vui và sự yêu thương!</p>
+<div class="sign">— Từ: Người mà bạn quý, Hà Chi 🐟🎄</div>
+</div>
+<button class="btn" onclick="goStep4()">Next ➔</button>
 </div>
 
-<!-- BƯỚC 4: GHI LỜI CHÚC TREO LÊN CÂY THÔNG -->
 <div class="box hidden" id="step4">
-  <h2>Gửi Lời Chúc Lên Cây Thông 🎄</h2>
-  <p>Hãy viết một lời chúc hoặc điều ước Giáng sinh, lời nhắn của bạn sẽ hóa thành món đồ trang trí treo lên cây thông nhé!</p>
-  <textarea id="wishInput" rows="3" placeholder="Viết lời chúc của bạn tại đây..."></textarea>
-  <button class="btn" onclick="hangOnTree()">Treo lên cây thông ✨</button>
+<h2>Gửi Lời Chúc Lên Cây Thông 🎄</h2>
+<p>Hãy viết một lời chúc hoặc điều ước Giáng sinh, lời nhắn của bạn sẽ hóa thành món đồ trang trí treo lên cây thông nhé!</p>
+<textarea id="wishInput" rows="3" placeholder="Viết lời chúc của bạn tại đây..."></textarea>
+<button class="btn" onclick="hangOnTree()">Treo lên cây thông ✨</button>
 </div>
 
-<!-- BƯỚC 5: CÂY THÔNG LƯU GIỮ LỜI CHÚC -->
 <div class="box hidden" id="step5" style="max-width:500px">
-  <h2>🎄 Cây Thông Kỷ Niệm 🎄</h2>
-  <p style="font-size:13px;margin-bottom:5px">Bấm vào từng món đồ trang trí trên cây để đọc lời chúc nhé!</p>
-  <div class="tree-wrapper" id="treeArea">
-    <svg viewBox="0 0 300 350" width="300" height="350">
-      <rect x="132" y="295" width="36" height="45" rx="4" fill="#5d4037"/>
-      <polygon points="150,25 75,125 225,125" fill="#1b5e20"/>
-      <polygon points="150,80 55,205 245,205" fill="#2e7d32"/>
-      <polygon points="150,145 35,295 265,295" fill="#388e3c"/>
-      <text x="150" y="32" font-size="34" text-anchor="middle">⭐</text>
-    </svg>
-  </div>
-  <button class="btn" style="font-size:13px;padding:8px 18px" onclick="goStep4()">➕ Treo thêm lời chúc khác</button>
+<h2>🎄 Cây Thông Kỷ Niệm 🎄</h2>
+<p style="font-size:13px;margin-bottom:5px">Bấm vào từng món đồ trang trí trên cây để đọc lời chúc nhé!</p>
+<div class="tree-wrapper" id="treeArea">
+<svg viewBox="0 0 300 350" width="300" height="350">
+<rect x="132" y="295" width="36" height="45" rx="4" fill="#5d4037"/>
+<polygon points="150,25 75,125 225,125" fill="#1b5e20"/>
+<polygon points="150,80 55,205 245,205" fill="#2e7d32"/>
+<polygon points="150,145 35,295 265,295" fill="#388e3c"/>
+<text x="150" y="32" font-size="34" text-anchor="middle">⭐</text>
+</svg>
+</div>
+<button class="btn" style="font-size:13px;padding:8px 18px" onclick="goStep4()">➕ Treo thêm lời chúc khác</button>
 </div>
 
-<!-- HỘP ĐỌC LỜI CHÚC KHI BẤM VÀO ICON TRÊN CÂY -->
 <div class="note-popup hidden" id="notePopup" onclick="closePopup()">
-  <div class="note-content" onclick="event.stopPropagation()">
-    <div id="popupIcon" style="font-size:42px;margin-bottom:8px">🎁</div>
-    <h3 id="popupSender" style="color:#c0392b;margin-bottom:10px"></h3>
-    <p id="popupText" style="font-size:15px;color:#333;background:#f9f3e3;padding:14px;border-radius:12px;border:1px dashed #c0392b"></p>
-    <button class="btn" style="margin-top:12px;padding:8px 22px;font-size:14px" onclick="closePopup()">Đóng lại</button>
-  </div>
+<div class="note-content" onclick="event.stopPropagation()">
+<div id="popupIcon" style="font-size:42px;margin-bottom:8px">🎁</div>
+<h3 id="popupSender" style="color:#c0392b;margin-bottom:10px"></h3>
+<p id="popupText" style="font-size:15px;color:#333;background:#f9f3e3;padding:14px;border-radius:12px;border:1px dashed #c0392b"></p>
+<button class="btn" style="margin-top:12px;padding:8px 22px;font-size:14px" onclick="closePopup()">Đóng lại</button>
+</div>
 </div>
 
 <script>
-let currentName = "";
-const iconsList = ['🔴','🟡','🔵','🔔','🎀','🧸','❄️','🍪','🧦','🌟'];
-const treeSpots = [
-  {x:150,y:95},{x:120,y:135},{x:180,y:135},{x:100,y:180},{x:150,y:175},
-  {x:200,y:180},{x:80,y:235},{x:130,y:230},{x:175,y:230},{x:220,y:235},
-  {x:65,y:275},{x:115,y:275},{x:160,y:275},{x:205,y:275},{x:240,y:275}
-];
-
+let currentName="";
+const iconsList=['🔴','🟡','🔵','🔔','🎀','🧸','❄️','🍪','🧦','🌟'];
+const treeSpots=[{x:150,y:95},{x:120,y:135},{x:180,y:135},{x:100,y:180},{x:150,y:175},{x:200,y:180},{x:80,y:235},{x:130,y:230},{x:175,y:230},{x:220,y:235},{x:65,y:275},{x:115,y:275},{x:160,y:275},{x:205,y:275},{x:240,y:275}];
 function goStep2(){
-  const val = document.getElementById('userNameInput').value.trim();
-  if(!val){ alert("Bạn ơi, nhập tên của mình trước đã nhé!"); return; }
-  currentName = val;
-  document.getElementById('step1').classList.add('hidden');
-
-  // Kiểm tra xem người này đã chọn quà trước đó chưa
+const val=document.getElementById('userNameInput').value.trim();
+if(!val){alert("Bạn ơi, nhập tên của mình trước đã nhé!");return;}
+currentName=val;
+document.getElementById('step1').classList.add('hidden');
+const savedGift=localStorage.getItem('xmas_gift_'+currentName.toLowerCase());
+if(savedGift){showHugScene(savedGift);}else{document.getElementById('askGiftTitle').innerText=currentName+" ơi, bạn muốn quà gì?";document.getElementById('step2').classList.remove('hidden');}
+}
+function pickGift(giftText){
+localStorage.setItem('xmas_gift_'+currentName.toLowerCase(),giftText);
+document.getElementById('step2').classList.add('hidden');
+showHugScene(giftText);
+}
+function showHugScene(giftText){
+document.getElementById('catNameSvg').textContent="Mèo ("+currentName+")";
+document.getElementById('chosenGiftText').innerText="🎁 Quà bạn chọn: "+giftText;
+document.getElementById('personalGreeting').innerText="Gửi Mèo "+currentName+" dễ thương,";
+document.getElementById('step3').classList.remove('hidden');
+const audio=document.getElementById('bgMusic');
+audio.play().catch(()=>{});
+document.getElementById('musicToggle').classList.remove('hidden');
+startSnowfall();
+}
+function toggleMusic(){
