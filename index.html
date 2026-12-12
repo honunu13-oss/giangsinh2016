@@ -1,279 +1,170 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Món Quà Giáng Sinh Của Hà Chi</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
-            color: #fff;
-            min-height: 100vh;
-            overflow-x: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .snowflake {
-            position: fixed;
-            top: -10px;
-            color: #fff;
-            user-select: none;
-            pointer-events: none;
-            z-index: 1;
-            animation: fall linear infinite;
-        }
-        @keyframes fall {
-            to { transform: translateY(105vh); }
-        }
-        .container {
-            position: relative;
-            z-index: 10;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 24px;
-            padding: 30px 24px;
-            max-width: 460px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-        }
-        .step { display: none; animation: fadeIn 0.4s ease; }
-        .step.active { display: block; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        h1, h2 { color: #ffd700; margin-bottom: 15px; }
-        h1 { font-size: 2rem; }
-        h2 { font-size: 1.6rem; }
-        p { line-height: 1.6; margin-bottom: 15px; font-size: 1rem; color: #f0f0f0; }
-        input[type="text"], textarea {
-            width: 100%;
-            padding: 14px 18px;
-            border-radius: 14px;
-            border: 2px solid rgba(255, 215, 0, 0.4);
-            background: rgba(255, 255, 255, 0.15);
-            color: #fff;
-            font-size: 1rem;
-            outline: none;
-            margin-bottom: 18px;
-            text-align: center;
-        }
-        textarea { resize: none; height: 85px; text-align: left; font-family: inherit; }
-        input::placeholder, textarea::placeholder { color: #ccc; }
-        input:focus, textarea:focus { border-color: #ffd700; background: rgba(255, 255, 255, 0.22); }
-        .btn {
-            background: linear-gradient(135deg, #e63946, #d62828);
-            color: #fff;
-            border: none;
-            padding: 13px 28px;
-            border-radius: 50px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
-            transition: transform 0.2s;
-        }
-        .btn:hover { transform: translateY(-2px); }
-        .btn:disabled { background: #666; cursor: not-allowed; transform: none; }
-        .gifts-grid {
-            display: flex;
-            justify-content: space-around;
-            gap: 12px;
-            margin: 25px 0;
-        }
-        .gift-box {
-            background: rgba(255, 255, 255, 0.12);
-            border: 2px solid rgba(255, 215, 0, 0.3);
-            border-radius: 18px;
-            padding: 20px 10px;
-            flex: 1;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .gift-box:hover:not(.locked) {
-            transform: translateY(-6px);
-            border-color: #ffd700;
-            background: rgba(255, 215, 0, 0.15);
-        }
-        .gift-icon { font-size: 2.8rem; display: block; margin-bottom: 8px; }
-        .gift-box.selected {
-            border-color: #4ade80;
-            background: rgba(74, 222, 128, 0.2);
-            transform: scale(1.05);
-        }
-        .gift-box.locked {
-            opacity: 0.35;
-            cursor: not-allowed;
-            filter: grayscale(80%);
-        }
-        .card-box {
-            background: linear-gradient(145deg, #fff8eb, #ffe8d6);
-            color: #333;
-            border-radius: 20px;
-            padding: 22px 18px;
-            margin: 15px 0 22px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            border: 3px solid #e63946;
-        }
-        .card-box p { color: #2b2d42; font-weight: 600; font-size: 1rem; }
-        .role-tag {
-            display: inline-block;
-            background: #ffccd5;
-            color: #c9184a;
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-        .hug-scene {
-            background: #ffe5ec;
-            width: 170px;
-            height: 110px;
-            border-radius: 55px;
-            margin: 5px auto 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            border: 2px dashed #ff8fa3;
-            font-size: 3.4rem;
-        }
-        .hug-heart {
-            position: absolute;
-            top: 8px;
-            font-size: 1.3rem;
-            animation: pulse 1.2s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.25); }
-        }
-        .tree-container {
-            position: relative;
-            width: 260px;
-            height: 290px;
-            margin: 10px auto 15px;
-        }
-        .tree-star {
-            font-size: 2rem;
-            line-height: 1;
-            position: relative;
-            z-index: 2;
-        }
-        .tree-layer {
-            width: 0;
-            height: 0;
-            margin: -8px auto 0;
-            border-left: solid transparent;
-            border-right: solid transparent;
-            border-bottom: solid #1b4332;
-        }
-        .layer1 { border-left-width: 65px; border-right-width: 65px; border-bottom-width: 80px; border-bottom-color: #2d6a4f; }
-        .layer2 { border-left-width: 90px; border-right-width: 90px; border-bottom-width: 95px; border-bottom-color: #1b4332; margin-top: -25px; }
-        .layer3 { border-left-width: 115px; border-right-width: 115px; border-bottom-width: 110px; border-bottom-color: #2d6a4f; margin-top: -30px; }
-        .tree-trunk {
-            width: 36px;
-            height: 35px;
-            background: #6f4e37;
-            margin: 0 auto;
-            border-radius: 0 0 6px 6px;
-        }
-        .ornament {
-            position: absolute;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            cursor: pointer;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.5);
-            border: 2px solid #fff;
-            transition: transform 0.2s;
-            z-index: 5;
-        }
-        .ornament:hover { transform: scale(1.3); z-index: 10; }
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.78);
-            z-index: 100;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .modal.show { display: flex; }
-        .modal-content {
-            background: #fff8eb;
-            color: #2b2d42;
-            padding: 25px;
-            border-radius: 20px;
-            max-width: 360px;
-            width: 100%;
-            text-align: center;
-            border: 3px solid #ffd700;
-        }
-        .modal-content h3 { color: #d62828; margin-bottom: 10px; font-size: 1.2rem; }
-        .modal-content p { color: #333; margin-bottom: 18px; font-style: italic; word-wrap: break-word; }
-        .music-toggle {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            z-index: 50;
-            background: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,255,255,0.3);
-            color: #fff;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.15rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Món Quà Giáng Sinh Của Hà Chi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:radial-gradient(circle at top,#1b2735,#090a0f);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;overflow-x:hidden}
+.flake{position:fixed;top:-10px;color:#fff;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+.box{position:relative;z-index:10;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:28px 20px;max-width:440px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.5)}
+.step{display:none}.step.active{display:block}
+h1,h2{color:#ffd700;margin-bottom:14px}
+p{line-height:1.5;margin-bottom:15px;color:#f0f0f0}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:2px solid rgba(255,215,0,.4);background:rgba(255,255,255,.15);color:#fff;font-size:1rem;outline:none;margin-bottom:16px;text-align:center}
+textarea{height:80px;text-align:left;resize:none;font-family:inherit}
+.btn{background:linear-gradient(135deg,#e63946,#d62828);color:#fff;border:none;padding:12px 26px;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer}
+.btn:disabled{background:#666;cursor:not-allowed}
+.gifts{display:flex;gap:10px;margin:20px 0}
+.gift{background:rgba(255,255,255,.12);border:2px solid rgba(255,215,0,.3);border-radius:16px;padding:18px 8px;flex:1;cursor:pointer;transition:.3s}
+.gift span{display:block;font-size:2.5rem;margin-bottom:6px}
+.gift.sel{border-color:#4ade80;background:rgba(74,222,128,.25);transform:scale(1.05)}
+.gift.lock{opacity:.3;cursor:not-allowed}
+.card{background:#fff8eb;color:#2b2d42;border-radius:18px;padding:20px 16px;margin:14px 0 20px;border:3px solid #e63946}
+.card p{color:#2b2d42;font-weight:600}
+.tag{display:inline-block;background:#ffccd5;color:#c9184a;padding:4px 12px;border-radius:20px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+.hug{background:#ffe5ec;width:160px;height:100px;border-radius:50px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;border:2px dashed #ff8fa3;font-size:3rem}
+.tree{position:relative;width:250px;height:275px;margin:10px auto 15px}
+.star{font-size:2rem;line-height:1}
+.l1{width:0;height:0;margin:-6px auto 0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:75px solid #2d6a4f}
+.l2{width:0;height:0;margin:-22px auto 0;border-left:85px solid transparent;border-right:85px solid transparent;border-bottom:90px solid #1b4332}
+.l3{width:0;height:0;margin:-26px auto 0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:105px solid #2d6a4f}
+.trunk{width:34px;height:32px;background:#6f4e37;margin:0 auto}
+.orb{position:absolute;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5);z-index:5}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;justify-content:center;align-items:center;padding:20px}
+.modal.show{display:flex}
+.m-box{background:#fff8eb;color:#2b2d42;padding:22px;border-radius:18px;max-width:340px;width:100%;border:3px solid #ffd700}
+.m-box h3{color:#d62828;margin-bottom:10px}
+.m-box p{color:#333;font-style:italic;word-wrap:break-word}
+</style>
 </head>
 <body>
-
-    <button class="music-toggle" id="musicBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🔇</button>
-    <audio id="bgMusic" loop></audio>
-
-    <div class="container">
-        <div class="step active" id="step1">
-            <h1>🎄 Merry Christmas 🎄</h1>
-            <p>Có một món quà bí mật nhỏ dành riêng cho bạn trong mùa Giáng sinh này...</p>
-            <input type="text" id="userNameInput" placeholder="Nhập tên bạn vào đây..." maxlength="25">
-            <br>
-            <button class="btn" onclick="goToStep2()">Tiếp theo ✨</button>
-        </div>
-
-        <div class="step" id="step2">
-            <h2 id="greetingTitle">Bạn ơi, bạn chọn món quà nào?</h2>
-            <p>Mỗi hộp quà là một lời chúc riêng. Bạn chỉ được chọn <strong>1 món quà</strong> duy nhất thôi nhé!</p>
-            <div class="gifts-grid">
-                <div class="gift-box" id="gift0" onclick="selectGift(0)">
-                    <span class="gift-icon">🎁</span>
-                    <span>Quà số 1</span>
-                </div>
-                <div class="gift-box" id="gift1" onclick="selectGift(1)">
-                    <span class="gift-icon">🧸</span>
-                    <span>Quà số 2</span>
-                </div>
-                <div class="gift-box" id="gift2" onclick="selectGift(2)">
-                    <span class="gift-icon">🎄</span>
-                    <span>Quà số 3</span>
-                </div>
-            </div>
-            <button class="btn" id="btnToStep3" style="display:none;" onclick="goToStep3()">Mở thiệp ngay 💌</button>
-        </div>
-
-        <div class="step" id="step3">
-            <h2>Món quà dành cho <span id="cardName">bạn</span></h2>
-            <div class="card-box">
+<div class="box">
+  <div class="step active" id="s1">
+    <h1>🎄 Merry Christmas 🎄</h1>
+    <p>Có một món quà bí mật dành riêng cho bạn mùa Giáng sinh này...</p>
+    <input type="text" id="nameIn" placeholder="Nhập tên bạn vào đây..." maxlength="25">
+    <button class="btn" id="b1">Tiếp theo ✨</button>
+  </div>
+  <div class="step" id="s2">
+    <h2 id="title2">Bạn chọn món quà nào?</h2>
+    <p>Chỉ được chọn <strong>1 món quà</strong> duy nhất thôi nhé!</p>
+    <div class="gifts">
+      <div class="gift" id="g0"><span>🎁</span>Quà 1</div>
+      <div class="gift" id="g1"><span>🧸</span>Quà 2</div>
+      <div class="gift" id="g2"><span>🎄</span>Quà 3</div>
+    </div>
+    <button class="btn" id="b2" style="display:none">Mở thiệp ngay 💌</button>
+  </div>
+  <div class="step" id="s3">
+    <h2>Quà dành cho <span id="cName">bạn</span></h2>
+    <div class="card">
+      <div class="tag" id="rTag">🐟 Cá là tớ • 🐱 Mèo là bạn</div>
+      <div class="hug">🐟🤗🐱</div>
+      <p id="wText"></p>
+    </div>
+    <button class="btn" id="b3">Tiếp theo: Treo lời chúc lên cây 🎄</button>
+  </div>
+  <div class="step" id="s4">
+    <h2>Cây Thông Kỷ Niệm 🎄</h2>
+    <p style="font-size:.9rem">Viết lời chúc gửi Hà Chi, nó sẽ thành quả châu trên cây! (Bấm vào quả châu để đọc lời chúc của mọi người)</p>
+    <div class="tree" id="tree">
+      <div class="star">⭐</div>
+      <div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="trunk"></div>
+    </div>
+    <div id="wBox">
+      <textarea id="wishIn" placeholder="Viết lời chúc gửi Hà Chi tại đây..." maxlength="250"></textarea>
+      <button class="btn" id="bSend">Treo lên cây thông ✨</button>
+    </div>
+    <p id="okMsg" style="display:none;color:#4ade80;font-weight:700">🎉 Đã treo lên cây! Hãy bấm vào các quả châu để xem nhé.</p>
+  </div>
+</div>
+<div class="modal" id="modal">
+  <div class="m-box">
+    <h3 id="mFrom"></h3>
+    <p id="mBody"></p>
+    <button class="btn" id="bClose">Đóng</button>
+  </div>
+</div>
+<script>
+var p1 = "monquagiangsinhcuahachi-default-rtdb";
+var p2 = "firebaseio";
+var p3 = "com";
+var DB = "https://" + p1 + "." + p2 + "." + p3 + "/wishes.json";
+var uName = "", picked = null;
+var wishes = [
+  "Giáng sinh an lành nhé {n}! Mong mọi điều dịu dàng nhất sẽ luôn ôm lấy cậu như chú cá nhỏ này ôm bạn mèo vậy!",
+  "Chúc {n} mùa Giáng sinh ngập tràn tiếng cười! Ngoài trời có lạnh thì mong tim cậu luôn ấm áp nha!",
+  "Merry Christmas {n}! Cảm ơn cậu vì luôn tuyệt vời. Chúc cậu năm mới thật nhiều sức khỏe và hạnh phúc!"
+];
+for(var i=0;i<25;i++){
+  var f=document.createElement('div');f.className='flake';f.innerText='❄';
+  f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*10+10)+'px';
+  f.style.animationDuration=(Math.random()*5+5)+'s';document.body.appendChild(f);
+}
+function show(a,b){document.getElementById(a).className='step';document.getElementById(b).className='step active';}
+document.getElementById('b1').onclick=function(){
+  var v=document.getElementById('nameIn').value.trim();
+  if(!v){alert("Nhập tên bạn trước nhé! 🐱");return;}
+  uName=v;
+  document.getElementById('title2').innerText=uName+" ơi, bạn chọn món quà nào?";
+  show('s1','s2');
+};
+[0,1,2].forEach(function(idx){
+  document.getElementById('g'+idx).onclick=function(){
+    if(picked!==null)return; picked=idx;
+    for(var j=0;j<3;j++){
+      var el=document.getElementById('g'+j);
+      if(j===idx){el.className='gift sel';el.querySelector('span').innerText='✨';}
+      else el.className='gift lock';
+    }
+    document.getElementById('b2').style.display='inline-block';
+  };
+});
+document.getElementById('b2').onclick=function(){
+  document.getElementById('cName').innerText=uName;
+  document.getElementById('rTag').innerText="🐟 Cá là tớ • 🐱 Mèo là "+uName;
+  document.getElementById('wText').innerText=wishes[picked].replace(/{n}/g,uName);
+  show('s2','s3');
+};
+document.getElementById('b3').onclick=function(){show('s3','s4');loadTree();};
+var cols=['#e63946','#ffd166','#06d6a0','#4cc9f0','#f72585','#ff9f1c'];
+var icos=['🔔','⭐','❄️','🎀','🍬','❤️'];
+var pts=[{t:50,l:109},{t:78,l:82},{t:78,l:136},{t:110,l:109},{t:120,l:65},{t:120,l:153},{t:150,l:90},{t:150,l:128},{t:155,l:46},{t:155,l:172},{t:188,l:70},{t:188,l:109},{t:188,l:148},{t:196,l:35},{t:196,l:183}];
+function draw(list){
+  var t=document.getElementById('tree');
+  t.querySelectorAll('.orb').forEach(function(e){e.remove();});
+  list.forEach(function(it,k){
+    var p=pts[k%pts.length],off=Math.floor(k/pts.length)*7;
+    var o=document.createElement('div');o.className='orb';
+    o.style.top=(p.t+off)+'px';o.style.left=(p.l+off)+'px';
+    o.style.background=cols[k%cols.length];o.innerText=icos[k%icos.length];
+    o.onclick=function(){
+      document.getElementById('mFrom').innerText="💌 Từ: "+it.name;
+      document.getElementById('mBody').innerText='"'+it.text+'"';
+      document.getElementById('modal').className='modal show';
+    };
+    t.appendChild(o);
+  });
+}
+function loadTree(){
+  var base=[{name:"Cá (Hà Chi) 🐟",text:"Chào mừng cậu đến với cây thông Giáng sinh! Hãy treo lời chúc lên đây nhé!"}];
+  fetch(DB).then(function(r){return r.json();}).then(function(d){
+    if(d)Object.keys(d).forEach(function(k){if(d[k]&&d[k].name)base.push(d[k]);});
+    draw(base);
+  }).catch(function(){draw(base);});
+}
+document.getElementById('bSend').onclick=function(){
+  var txt=document.getElementById('wishIn').value.trim(),btn=document.getElementById('bSend');
+  if(!txt){alert("Viết lời chúc trước đã nhé! ✨");return;}
+  btn.disabled=true;btn.innerText="Đang treo...";
+  fetch(DB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:uName+" 🐱",text:txt})})
+  .then(function(r){if(!r.ok)throw 1;loadTree();document.getElementById('wBox').style.display='none';document.getElementById('okMsg').style.display='block';})
+  .catch(function(){alert("Chưa gửi được! Hãy bật '.read': true và '.write': true trong tab Rules trên Firebase nhé.");btn.disabled=false;btn.innerText="Treo lên cây thông ✨";});
+};
+document.getElementById('bClose').onclick=function(){document.getElementById('modal').className='modal';};
+</script>
+</body>
+</html>
