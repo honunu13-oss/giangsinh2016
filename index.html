@@ -7,6 +7,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:sans-serif;background:radial-gradient(circle at top,#1b2735,#090a0f);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;overflow-x:hidden}
+.flake{position:fixed;top:-10px;color:#fff;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
 .box{position:relative;z-index:10;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:28px 20px;max-width:440px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.5)}
 .step{display:none}.step.active{display:block}
 h1,h2{color:#ffd700;margin-bottom:14px}
@@ -71,7 +73,7 @@ textarea{height:80px;text-align:left;resize:none;font-family:inherit}
     <div class="tree" id="tree">
       <div class="star">⭐</div>
       <div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="trunk"></div>
- var DB = atob("aHR0cHM6Ly9tb25xdWFnaWFuZ3NpbmhjdWFoYWNoaS1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20vd2lzaGVzLmpzb24=");
+    </div>
     <div id="wBox">
       <textarea id="wishIn" placeholder="Viết lời chúc gửi Hà Chi tại đây..." maxlength="250"></textarea>
       <button class="btn" id="bSend" onclick="sendWish()">Treo lên cây thông ✨</button>
@@ -87,13 +89,18 @@ textarea{height:80px;text-align:left;resize:none;font-family:inherit}
   </div>
 </div>
 <script>
-var DB = "https://monquagiangsinhcuahachi-default-rtdb" + "about:sanitized";
+var DB = atob("aHR0cHM6Ly9tb25xdWFnaWFuZ3NpbmhjdWFoYWNoaS1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20vd2lzaGVzLmpzb24=");
 var uName = "", picked = null;
 var wishes = [
   "Giáng sinh an lành nhé {n}! Mong mọi điều dịu dàng nhất sẽ luôn ôm lấy cậu như chú cá nhỏ này ôm bạn mèo vậy!",
   "Chúc {n} mùa Giáng sinh ngập tràn tiếng cười! Ngoài trời có lạnh thì mong tim cậu luôn ấm áp nha!",
   "Merry Christmas {n}! Cảm ơn cậu vì luôn tuyệt vời. Chúc cậu năm mới thật nhiều sức khỏe và hạnh phúc!"
 ];
+for(var i=0;i<25;i++){
+  var f=document.createElement('div');f.className='flake';f.innerText='❄';
+  f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*10+10)+'px';
+  f.style.animationDuration=(Math.random()*5+5)+'s';document.body.appendChild(f);
+}
 function step1(){
   var v = document.getElementById('nameIn').value.trim();
   if(!v){ alert("Nhập tên bạn trước nhé! 🐱"); return; }
