@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Món Quà Giáng Sinh Của Hà Chi 🎄</title>
-    <link href="https://googleapis.com" rel="stylesheet">
     <style>
+        @import url('https://googleapis.com');
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Quicksand', sans-serif;
@@ -18,8 +19,6 @@
             align-items: center;
             padding: 20px;
         }
-
-        /* Hiệu ứng tuyết rơi */
         .snowflake {
             position: fixed;
             top: -10px;
@@ -32,8 +31,6 @@
         @keyframes fall {
             to { transform: translateY(105vh); }
         }
-
-        /* Khung chính */
         .container {
             position: relative;
             z-index: 10;
@@ -46,16 +43,13 @@
             width: 100%;
             text-align: center;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            transition: all 0.4s ease;
         }
-
-        .step { display: none; animation: fadeIn 0.6s ease; }
+        .step { display: none; animation: fadeIn 0.5s ease; }
         .step.active { display: block; }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
         h1, h2 {
             font-family: 'Dancing Script', cursive;
             color: #ffd700;
@@ -63,9 +57,7 @@
         }
         h1 { font-size: 2.5rem; }
         h2 { font-size: 2rem; }
-
         p { line-height: 1.6; margin-bottom: 15px; font-size: 1rem; color: #f0f0f0; }
-
         input[type="text"], textarea {
             width: 100%;
             padding: 14px 18px;
@@ -82,7 +74,6 @@
         textarea { resize: none; height: 85px; text-align: left; }
         input::placeholder, textarea::placeholder { color: #ccc; }
         input:focus, textarea:focus { border-color: #ffd700; background: rgba(255, 255, 255, 0.22); }
-
         .btn {
             background: linear-gradient(135deg, #e63946, #d62828);
             color: #fff;
@@ -98,8 +89,6 @@
         }
         .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(230, 57, 70, 0.6); }
         .btn:disabled { background: #666; cursor: not-allowed; box-shadow: none; transform: none; }
-
-        /* Bước 2: Hộp quà */
         .gifts-grid {
             display: flex;
             justify-content: space-around;
@@ -131,8 +120,6 @@
             cursor: not-allowed;
             filter: grayscale(80%);
         }
-
-        /* Bước 3: Thiệp Cá ôm Mèo */
         .card-box {
             background: linear-gradient(145deg, #fff8eb, #ffe8d6);
             color: #333;
@@ -143,10 +130,7 @@
             border: 3px solid #e63946;
         }
         .card-box p { color: #2b2d42; font-weight: 600; font-size: 1.02rem; }
-        .illustration-wrap {
-            margin: 8px auto 14px;
-            max-width: 240px;
-        }
+        .illustration-wrap { margin: 8px auto 14px; max-width: 240px; }
         .role-tag {
             display: inline-block;
             background: #ffccd5;
@@ -157,8 +141,6 @@
             font-weight: 700;
             margin-bottom: 10px;
         }
-
-        /* Bước 4: Cây thông & Quả châu */
         .tree-container {
             position: relative;
             width: 280px;
@@ -186,8 +168,6 @@
             from { transform: scale(0); }
             to { transform: scale(1); }
         }
-
-        /* Popup xem lời chúc */
         .modal {
             display: none;
             position: fixed;
@@ -212,7 +192,6 @@
         }
         .modal-content h3 { color: #d62828; margin-bottom: 10px; font-size: 1.25rem; }
         .modal-content p { color: #333; margin-bottom: 18px; font-style: italic; word-wrap: break-word; }
-
         .music-toggle {
             position: fixed;
             top: 15px;
@@ -232,9 +211,7 @@
 <body>
 
     <button class="music-toggle" id="musicBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🔇</button>
-    <audio id="bgMusic" loop>
-        <source src="https://pixabay.com" type="audio/mpeg">
-    </audio>
+    <audio id="bgMusic" loop></audio>
 
     <div class="container">
         <!-- BƯỚC 1: NHẬP TÊN -->
@@ -250,7 +227,6 @@
         <div class="step" id="step2">
             <h2 id="greetingTitle">Bạn ơi, bạn chọn món quà nào?</h2>
             <p>Mỗi hộp quà là một lời chúc riêng. Bạn chỉ được chọn <strong>1 món quà</strong> duy nhất thôi nhé!</p>
-            
             <div class="gifts-grid">
                 <div class="gift-box" id="gift0" onclick="selectGift(0)">
                     <span class="gift-icon">🎁</span>
@@ -265,18 +241,21 @@
                     <span>Quà số 3</span>
                 </div>
             </div>
-
             <button class="btn" id="btnToStep3" style="display:none;" onclick="goToStep3()">Mở thiệp ngay 💌</button>
         </div>
 
         <!-- BƯỚC 3: THIỆP CÁ ÔM MÈO -->
         <div class="step" id="step3">
             <h2>Món quà dành cho <span id="cardName">bạn</span></h2>
-            
             <div class="card-box">
                 <div class="role-tag" id="roleCaption">🐟 Cá là tớ • 🐱 Mèo là bạn</div>
-                
-                <!-- Hình minh họa SVG: Con cá ôm con mèo -->
                 <div class="illustration-wrap">
-                    <svg viewBox="0 0 260 180" width="100%" xmlns="http://w3.org">
-                        <!-- Nền tròn hồng ấm áp -->
+                    <svg viewBox="0 0 260 180" width="100%">
+                        <circle cx="130" cy="95" r="78" fill="#ffe5ec" />
+                        <!-- Con Mèo (bên phải) -->
+                        <polygon points="135,58 145,35 158,55" fill="#ffb703" />
+                        <polygon points="175,55 188,35 196,58" fill="#ffb703" />
+                        <polygon points="139,56 146,41 154,54" fill="#ffccd5" />
+                        <polygon points="178,54 186,41 192,56" fill="#ffccd5" />
+                        <ellipse cx="166" cy="115" rx="32" ry="38" fill="#ffb703" />
+                        <circle cx="166" cy="72" r="28" fill="#ffb703" />
