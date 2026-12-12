@@ -6,64 +6,51 @@
 <title>Món Quà Giáng Sinh Đặc Biệt 🎁</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{height:100vh;overflow:hidden;background:radial-gradient(circle at center,#1e2d3d 0%,#090d16 100%);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;display:flex;justify-content:center;align-items:center;position:relative}
-.falling-item{position:fixed;top:-50px;user-select:none;pointer-events:none;z-index:1;animation:fallDown linear forwards}
-@keyframes fallDown{to{transform:translateY(110vh) rotate(360deg)}}
-#special-gift-box{z-index:50;text-align:center;cursor:pointer;transition:transform .3s ease;padding:20px}
-#special-gift-box:hover{transform:scale(1.08)}
-.big-gift{font-size:110px;display:inline-block;filter:drop-shadow(0 0 25px rgba(255,215,0,.8));animation:bounceShake 1.8s infinite}
-@keyframes bounceShake{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-12px) rotate(-6deg)}50%{transform:translateY(0) rotate(6deg)}75%{transform:translateY(-6px) rotate(-3deg)}}
-.gift-hint{margin-top:15px;font-size:16px;font-weight:600;color:#ffd700;background:rgba(255,255,255,.15);padding:10px 22px;border-radius:30px;border:1px solid rgba(255,215,0,.6);box-shadow:0 4px 15px rgba(0,0,0,.3)}
-.particle{position:fixed;pointer-events:none;z-index:60;font-size:24px;animation:explode 1s ease-out forwards}
-@keyframes explode{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.3);opacity:0}}
-#cards-stage{display:none;flex-direction:column;align-items:center;z-index:50;width:100%;max-width:900px;padding:20px;animation:popIn .7s cubic-bezier(.175,.885,.32,1.275)}
-@keyframes popIn{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
-.stage-title{font-size:22px;color:#ffd700;margin-bottom:25px;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.cards-row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
-.mystery-card{width:210px;height:290px;background:linear-gradient(135deg,#b31217,#e52d27);border:3px solid #ffd700;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:all .3s ease;padding:15px;text-align:center}
-.mystery-card:hover{transform:translateY(-15px) scale(1.05);box-shadow:0 18px 35px rgba(255,215,0,.4)}
-.mystery-card .card-icon{font-size:55px;margin-bottom:12px}
-.mystery-card h3{color:#ffd700;font-size:20px;margin-bottom:6px}
-.mystery-card p{font-size:13px;opacity:.9}
-#opened-card-modal{display:none;z-index:70;background:#fffdf7;color:#2c3e50;width:90%;max-width:420px;border-radius:22px;padding:32px 26px;border:5px solid #c0392b;box-shadow:0 20px 50px rgba(0,0,0,.7);text-align:center;position:relative;animation:cardReveal .5s ease-out}
-@keyframes cardReveal{from{transform:scale(.7) rotateY(90deg);opacity:0}to{transform:scale(1) rotateY(0);opacity:1}}
-.opened-header{font-size:48px;margin-bottom:10px}
-#opened-title{color:#c0392b;font-size:24px;margin-bottom:15px}
-#opened-message{font-size:16px;line-height:1.65;color:#34495e;margin-bottom:24px}
-.signature{font-size:15px;font-weight:700;color:#165b33;text-align:right;border-top:1px dashed #ccc;padding-top:12px}
-.btn-back{margin-top:20px;background:#c0392b;color:#fff;border:none;padding:10px 20px;border-radius:20px;font-size:14px;cursor:pointer}
-.btn-back:hover{background:#96281b}
-@media(max-width:680px){.mystery-card{width:155px;height:220px}.mystery-card .card-icon{font-size:40px}.mystery-card h3{font-size:16px}}
+body{height:100vh;overflow:hidden;background:radial-gradient(circle at center,#1e2d3d 0%,#090d16 100%);font-family:sans-serif;color:#fff;display:flex;justify-content:center;align-items:center}
+.fall{position:fixed;top:-50px;pointer-events:none;z-index:1;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(360deg)}}
+#box{z-index:10;text-align:center;cursor:pointer;padding:20px}
+.gift{font-size:110px;display:inline-block;filter:drop-shadow(0 0 25px gold);animation:shake 1.5s infinite}
+@keyframes shake{0%,100%{transform:translateY(0)}25%{transform:translateY(-12px) rotate(-6deg)}75%{transform:translateY(-6px) rotate(6deg)}}
+.hint{margin-top:15px;font-size:16px;font-weight:700;color:gold;background:rgba(255,255,255,.15);padding:10px 22px;border-radius:30px;border:1px solid gold}
+.spark{position:fixed;pointer-events:none;z-index:20;font-size:24px;animation:boom 1s ease-out forwards}
+@keyframes boom{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+#cards{display:none;flex-direction:column;align-items:center;z-index:10;padding:20px}
+.row{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.c{width:180px;height:250px;background:linear-gradient(135deg,#b31217,#e52d27);border:3px solid gold;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;padding:15px;text-align:center;transition:.3s}
+.c:hover{transform:translateY(-10px)}
+#modal{display:none;z-index:30;background:#fffdf7;color:#2c3e50;width:90%;max-width:400px;border-radius:20px;padding:30px 24px;border:5px solid #c0392b;text-align:center}
+.sign{margin-top:20px;font-weight:700;color:#165b33;text-align:right;border-top:1px dashed #ccc;padding-top:12px}
+button{margin-top:18px;background:#c0392b;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="special-gift-box" onclick="explodeGift()">
-<div class="big-gift">🎁</div>
-<div class="gift-hint">✨ Chạm để mở hộp quà bí mật ✨</div>
+<div id="box" onclick="openBox()">
+<div class="gift">🎁</div>
+<div class="hint">✨ Chạm để mở hộp quà bí mật ✨</div>
 </div>
-<div id="cards-stage">
-<div class="stage-title">🎉 Hộp quà đã mở! Hãy chọn 1 trong 3 tấm thiệp dưới đây 🎉</div>
-<div class="cards-row">
-<div class="mystery-card" onclick="openCard(0)"><div class="card-icon">🎄</div><h3>Tấm Thiệp Số 1</h3><p>Bấm để mở lời chúc</p></div>
-<div class="mystery-card" onclick="openCard(1)"><div class="card-icon">⛄</div><h3>Tấm Thiệp Số 2</h3><p>Bấm để mở lời chúc</p></div>
-<div class="mystery-card" onclick="openCard(2)"><div class="card-icon">🦌</div><h3>Tấm Thiệp Số 3</h3><p>Bấm để mở lời chúc</p></div>
+<div id="cards">
+<h2 style="color:gold;text-align:center">🎉 Chọn 1 trong 3 tấm thiệp dưới đây 🎉</h2>
+<div class="row">
+<div class="c" onclick="show(0)"><div style="font-size:50px">🎄</div><h3 style="color:gold;margin:10px 0">Thiệp Số 1</h3><p>Bấm để mở</p></div>
+<div class="c" onclick="show(1)"><div style="font-size:50px">⛄</div><h3 style="color:gold;margin:10px 0">Thiệp Số 2</h3><p>Bấm để mở</p></div>
+<div class="c" onclick="show(2)"><div style="font-size:50px">🦌</div><h3 style="color:gold;margin:10px 0">Thiệp Số 3</h3><p>Bấm để mở</p></div>
 </div>
 </div>
-<div id="opened-card-modal">
-<div class="opened-header" id="opened-icon">🎅</div>
-<h2 id="opened-title">Giáng Sinh An Lành!</h2>
-<p id="opened-message"></p>
-<div class="signature">— Từ: Người mà bạn quý, Hà Chi 🎄✨</div>
-<button class="btn-back" onclick="backToCards()">🔄 Chọn xem thiệp khác</button>
+<div id="modal">
+<div id="m-ico" style="font-size:48px">🎅</div>
+<h2 id="m-tit" style="color:#c0392b;margin:10px 0"></h2>
+<p id="m-txt" style="line-height:1.6"></p>
+<div class="sign">— Từ: Người mà bạn quý, Hà Chi 🎄✨</div>
+<button onclick="back()">🔄 Chọn thiệp khác</button>
 </div>
 <script>
-const fallingIcons=['🎁','🎀','❄️','🎄','🔔','⭐','🍬','🧦'];
-function createFallingItem(){const item=document.createElement('div');item.className='falling-item';item.innerText=fallingIcons[Math.floor(Math.random()*fallingIcons.length)];item.style.left=Math.random()*100+'vw';item.style.fontSize=(Math.random()*18+14)+'px';item.style.opacity=Math.random()*.7+.3;const duration=Math.random()*3+2.5;item.style.animationDuration=duration+'s';document.body.appendChild(item);setTimeout(()=>item.remove(),duration*1000)}
-setInterval(createFallingItem,35);
-function explodeGift(){const giftBox=document.getElementById('special-gift-box');const rect=giftBox.getBoundingClientRect();const centerX=rect.left+rect.width/2;const centerY=rect.top+rect.height/2;const burstIcons=['✨','🎉','🎁','❄️','⭐','💖','🎄'];for(let i=0;i<50;i++){const particle=document.createElement('div');particle.className='particle';particle.innerText=burstIcons[Math.floor(Math.random()*burstIcons.length)];particle.style.left=centerX+'px';particle.style.top=centerY+'px';const angle=Math.random()*Math.PI*2;const distance=Math.random()*250+80;particle.style.setProperty('--tx',Math.cos(angle)*distance+'px');particle.style.setProperty('--ty',Math.sin(angle)*distance+'px');document.body.appendChild(particle);setTimeout(()=>particle.remove(),1000)}giftBox.style.display='none';document.getElementById('cards-stage').style.display='flex'}
-const wishes=[{icon:'🎄',title:'Giáng Sinh Ấm Áp! ✨',text:'Chúc bạn có một mùa Giáng sinh thật bình yên, ấm áp và tràn ngập tiếng cười. Mong rằng mọi điều tốt đẹp, may mắn và những niềm vui bất ngờ nhất sẽ luôn mỉm cười với bạn!'},{icon:'⛄',title:'Merry Christmas! ❄️',text:'Gửi đến bạn một bầu trời bình an và thật nhiều năng lượng tích cực trong mùa Noel này. Chúc bạn luôn rạng rỡ, vui vẻ và sớm đạt được mọi điều mà bản thân đang mong ước nhé!'},{icon:'🦌',title:'Mùa Lễ Hội Hạnh Phúc! 🎁',text:'Giáng sinh đến rồi, chúc cho mọi muộn phiền của bạn đều tan biến theo những bông tuyết, chỉ giữ lại thật nhiều sức khỏe, niềm vui và những khoảnh khắc đáng nhớ bên những người thân yêu!'}];
-function openCard(index){document.getElementById('cards-stage').style.display='none';document.getElementById('opened-icon').innerText=wishes[index].icon;document.getElementById('opened-title').innerText=wishes[index].title;document.getElementById('opened-message').innerText=wishes[index].text;document.getElementById('opened-card-modal').style.display='block'}
-function backToCards(){document.getElementById('opened-card-modal').style.display='none';document.getElementById('cards-stage').style.display='flex'}
+const ico=['🎁','🎀','❄️','🎄','🔔','⭐'];
+setInterval(()=>{const d=document.createElement('div');d.className='fall';d.innerText=ico[Math.floor(Math.random()*ico.length)];d.style.left=Math.random()*100+'vw';d.style.fontSize=(Math.random()*18+14)+'px';const t=Math.random()*3+2;d.style.animationDuration=t+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),t*1000)},50);
+function openBox(){const b=document.getElementById('box'),r=b.getBoundingClientRect();for(let i=0;i<40;i++){const p=document.createElement('div');p.className='spark';p.innerText=ico[i%ico.length];p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';const a=Math.random()*6.28,dist=Math.random()*200+60;p.style.setProperty('--x',Math.cos(a)*dist+'px');p.style.setProperty('--y',Math.sin(a)*dist+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),1000)}b.style.display='none';document.getElementById('cards').style.display='flex'}
+const w=[{i:'🎄',t:'Giáng Sinh Ấm Áp! ✨',m:'Chúc bạn một mùa Giáng sinh bình yên, ấm áp và tràn ngập tiếng cười. Mong mọi điều tốt đẹp và may mắn nhất sẽ luôn đến với bạn!'},{i:'⛄',t:'Merry Christmas! ❄️',m:'Gửi đến bạn thật nhiều năng lượng tích cực trong mùa Noel này. Chúc bạn luôn rạng rỡ, vui vẻ và đạt được mọi điều mong ước nhé!'},{i:'🦌',t:'Mùa Lễ Hội Hạnh Phúc! 🎁',m:'Giáng sinh đến rồi, chúc mọi muộn phiền đều tan biến theo tuyết, chỉ giữ lại sức khỏe, niềm vui và những khoảnh khắc đáng nhớ bên người thân yêu!'}];
+function show(n){document.getElementById('cards').style.display='none';document.getElementById('m-ico').innerText=w[n].i;document.getElementById('m-tit').innerText=w[n].t;document.getElementById('m-txt').innerText=w[n].m;document.getElementById('modal').style.display='block'}
+function back(){document.getElementById('modal').style.display='none';document.getElementById('cards').style.display='flex'}
 </script>
 </body>
 </html>
