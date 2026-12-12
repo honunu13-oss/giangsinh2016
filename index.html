@@ -14,8 +14,9 @@ body{min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at top
 h1,h2{color:#ffd700;margin-bottom:12px}
 p{line-height:1.5;font-size:15px;margin-bottom:14px}
 input,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid #ffd700;background:rgba(0,0,0,.5);color:#fff;font-size:15px;margin-bottom:14px;outline:none}
-.btn{background:#c62828;color:#fff;border:2px solid #ffd700;padding:11px 26px;border-radius:25px;font-size:16px;font-weight:700;cursor:pointer}
+.btn{background:#c62828;color:#fff;border:2px solid #ffd700;padding:11px 24px;border-radius:25px;font-size:15px;font-weight:700;cursor:pointer;margin:4px}
 .btn:hover{background:#b71c1c;transform:scale(1.04)}
+.btn-sub{background:rgba(255,255,255,.15);font-size:13px;padding:9px 18px}
 .gifts{display:flex;gap:10px;margin:18px 0}
 .gift{flex:1;background:#d32f2f;border:2px solid #ffd700;border-radius:14px;padding:16px 6px;cursor:pointer}
 .gift:hover{transform:translateY(-6px)}
@@ -24,8 +25,8 @@ input,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid #ffd7
 .card{background:#fffdf7;color:#2c3e50;border-radius:14px;padding:14px;border:3px solid #c0392b;text-align:left;margin-bottom:14px}
 .sign{text-align:right;font-weight:700;color:#165b33;margin-top:6px;font-size:14px}
 .tree{position:relative;width:280px;height:320px;margin:8px auto 12px}
-.orn{position:absolute;font-size:26px;cursor:pointer;transform:translate(-50%,-50%)}
-.orn:hover{transform:translate(-50%,-50%) scale(1.3)}
+.orn{position:absolute;font-size:26px;cursor:pointer;transform:translate(-50%,-50%);transition:transform .2s;filter:drop-shadow(0 0 5px #fff)}
+.orn:hover{transform:translate(-50%,-50%) scale(1.35);z-index:20}
 .popup{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;justify-content:center;align-items:center;padding:20px}
 .pbox{background:#fffdf7;color:#222;border:4px solid #ffd700;border-radius:18px;padding:20px;max-width:340px;width:100%;text-align:center}
 .mbtn{position:fixed;top:12px;right:12px;z-index:50;background:rgba(0,0,0,.6);border:1px solid #ffd700;color:#ffd700;padding:6px 12px;border-radius:16px;cursor:pointer}
@@ -40,7 +41,10 @@ input,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid #ffd7
 <h1>Chào Mừng Giáng Sinh!</h1>
 <p>Nhập tên của bạn để mở món quà từ Hà Chi nhé:</p>
 <input id="uName" placeholder="Nhập tên của bạn..." maxlength="25">
+<div>
 <button class="btn" onclick="toS2()">Next ➔</button>
+<button class="btn btn-sub" onclick="openTreeOnly()">🎄 Xem cây thông chung</button>
+</div>
 </div>
 
 <div class="box hidden" id="s2">
@@ -86,14 +90,14 @@ input,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid #ffd7
 
 <div class="box hidden" id="s4">
 <h2>Gửi Lời Chúc Lên Cây Thông 🎄</h2>
-<p>Viết lời chúc của bạn để treo lên cây thông kỷ niệm nhé:</p>
+<p>Viết lời chúc của bạn để treo lên cây thông chung cho mọi người cùng đọc nhé:</p>
 <textarea id="wIn" rows="3" placeholder="Nhập lời chúc của bạn..."></textarea>
-<button class="btn" onclick="hang()">Treo lên cây thông ✨</button>
+<button class="btn" id="hangBtn" onclick="hang()">Treo lên cây thông ✨</button>
 </div>
 
 <div class="box hidden" id="s5">
-<h2>🎄 Cây Thông Kỷ Niệm 🎄</h2>
-<p style="font-size:13px">Bấm vào từng icon trên cây để đọc lời chúc nhé!</p>
+<h2>🎄 Cây Thông Kỷ Niệm Chung 🎄</h2>
+<p id="treeStatus" style="font-size:13px;color:#ffd700">Đang tải lời chúc của mọi người...</p>
 <div class="tree" id="tArea">
 <svg viewBox="0 0 280 320" width="280" height="320">
 <rect x="122" y="270" width="36" height="40" fill="#5d4037"/>
@@ -103,7 +107,8 @@ input,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid #ffd7
 <text x="140" y="28" font-size="30" text-anchor="middle">⭐</text>
 </svg>
 </div>
-<button class="btn" style="font-size:13px;padding:8px 16px" onclick="toS4()">➕ Treo thêm lời chúc</button>
+<button class="btn btn-sub" onclick="loadTree()">🔄 Làm mới lời chúc</button>
+<button class="btn btn-sub" onclick="toS4()">➕ Viết lời chúc</button>
 </div>
 
 <div class="popup hidden" id="pop" onclick="this.classList.add('hidden')">
@@ -116,9 +121,17 @@ input,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid #ffd7
 </div>
 
 <script>
+const DB_URL="https://jsonblob.com";
 let name="",snowOn=false;
 const icos=['🔴','🟡','🔵','🔔','🎀','🧸','❄️','🍪','🧦','🌟'];
 const pts=[[140,85],[110,125],[170,125],[95,165],[140,160],[185,165],[75,215],[120,210],[160,210],[205,215],[60,250],[105,250],[145,250],[185,250],[220,250]];
+
+function startEffects(){
+document.getElementById('bgm').play().catch(()=>{});
+document.getElementById('mBtn').classList.remove('hidden');
+if(!snowOn){snowOn=true;setInterval(()=>{let s=document.createElement('div');s.className='snow';s.innerText='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(Math.random()*14+10)+'px';let d=Math.random()*3+2;s.style.animationDuration=d+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),d*1000);},40);}
+}
+
 function toS2(){
 name=document.getElementById('uName').value.trim();
 if(!name)return alert("Nhập tên của bạn trước nhé!");
@@ -126,39 +139,46 @@ document.getElementById('s1').classList.add('hidden');
 let g=localStorage.getItem('xg_'+name.toLowerCase());
 if(g)showS3(g);else{document.getElementById('askTitle').innerText=name+" ơi, bạn muốn quà gì?";document.getElementById('s2').classList.remove('hidden');}
 }
+
 function pick(g){
 localStorage.setItem('xg_'+name.toLowerCase(),g);
 document.getElementById('s2').classList.add('hidden');
 showS3(g);
 }
+
 function showS3(g){
 document.getElementById('catTxt').textContent="Mèo ("+name+")";
 document.getElementById('giftRes').innerText="🎁 Quà bạn chọn: "+g;
 document.getElementById('hiTxt').innerText="Gửi Mèo "+name+" dễ thương,";
 document.getElementById('s3').classList.remove('hidden');
-document.getElementById('bgm').play().catch(()=>{});
-document.getElementById('mBtn').classList.remove('hidden');
-if(!snowOn){snowOn=true;setInterval(()=>{let s=document.createElement('div');s.className='snow';s.innerText='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(Math.random()*14+10)+'px';let d=Math.random()*3+2;s.style.animationDuration=d+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),d*1000);},40);}
+startEffects();
 }
+
 function toggleM(){let a=document.getElementById('bgm'),b=document.getElementById('mBtn');if(a.paused){a.play();b.innerText="🔊 Nhạc: Bật";}else{a.pause();b.innerText="🔇 Nhạc: Tắt";}}
-function toS4(){['s3','s5'].forEach(i=>document.getElementById(i).classList.add('hidden'));document.getElementById('s4').classList.remove('hidden');}
-function hang(){
+
+function toS4(){
+if(!name){name=prompt("Nhập tên của bạn để ký tên nhé:")||"Người bạn bí ẩn";}
+['s1','s3','s5'].forEach(i=>document.getElementById(i).classList.add('hidden'));
+document.getElementById('s4').classList.remove('hidden');
+startEffects();
+}
+
+function openTreeOnly(){
+['s1','s3','s4'].forEach(i=>document.getElementById(i).classList.add('hidden'));
+document.getElementById('s5').classList.remove('hidden');
+startEffects();
+loadTree();
+}
+
+async function fetchCloud(){
+try{
+let r=await fetch(DB_URL);
+if(r.ok){let d=await r.json();if(Array.isArray(d))return d;}
+}catch(e){}
+return JSON.parse(localStorage.getItem('xnotes')||'[{"n":"Hà Chi (Cá)","t":"Chúc mọi người Giáng sinh an lành và thật nhiều niềm vui!","i":"🌟"}]');
+}
+
+async function hang(){
 let t=document.getElementById('wIn').value.trim();
 if(!t)return alert("Hãy viết lời chúc trước nhé!");
-let ns=JSON.parse(localStorage.getItem('xnotes')||'[{"n":"Hà Chi (Cá)","t":"Chúc mọi người Giáng sinh an lành và thật nhiều niềm vui!","i":"🌟"}]');
-ns.push({n:name,t:t,i:icos[ns.length%icos.length]});
-localStorage.setItem('xnotes',JSON.stringify(ns));
-document.getElementById('wIn').value="";
-document.getElementById('s4').classList.add('hidden');
-document.getElementById('s5').classList.remove('hidden');
-let ta=document.getElementById('tArea');ta.querySelectorAll('.orn').forEach(e=>e.remove());
-ns.forEach((x,i)=>{
-let p=pts[i%pts.length],el=document.createElement('div');
-el.className='orn';el.innerText=x.i;el.style.left=p[0]+'px';el.style.top=p[1]+'px';
-el.onclick=()=>{document.getElementById('pIco').innerText=x.i;document.getElementById('pWho').innerText="Lời nhắn từ: "+x.n;document.getElementById('pMsg').innerText=x.t;document.getElementById('pop').classList.remove('hidden');};
-ta.appendChild(el);
-});
-}
-</script>
-</body>
-</html>
+let btn=document.getElementById('hangBtn');
